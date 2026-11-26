@@ -1,0 +1,28 @@
+# Build artifacts
+build/
+build-release/
+build-win/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+.DS_Store
+
+# Extracted copyrighted Minecraft Java Edition assets (run tools/extract_assets.py)
+resources/
+
+# Runtime user data
+saves/
+logs/
+options.json
+servers.json
+c_launcher.json
+mods/_smoke_test_mod.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp

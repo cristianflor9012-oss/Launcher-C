@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="clauncher-repo" content="Cristianflor9012-oss/Launcher-C" />
+  <meta name="theme-color" content="#0d1017" />
+  <title>C Launcher — Minecraft C++ Edition (MinecraftXtra)</title>
+  <meta name="description" content="C Launcher: Lanzador oficial de Minecraft C++ Edition (MinecraftXtra). Motor voxel nativo en C++20 / OpenGL 4.1 para macOS (.dmg) y Windows (.exe)." />
+  <meta property="og:title" content="C Launcher — Minecraft C++ Edition (MinecraftXtra)" />
+  <meta property="og:description" content="Motor voxel nativo en C++20 / OpenGL 4.1 para macOS (.dmg) y Windows (.exe). Descarga C Launcher y extrae tus recursos de Minecraft Java en un clic." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/C_Launcher.png" />
+  <link rel="icon" type="image/png" href="./assets/C_Launcher.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img class="pixelated" src="./assets/C_Launcher.png" alt="C Launcher" width="34" height="34" />
+        <span class="brand-name">C LAUNCHER</span>
+        <span class="brand-tag">C++ EDITION</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#launcher-preview" data-i18n="nav_launcher">Lanzador</a>
+        <a href="#gallery" data-i18n="nav_gallery">Capturas</a>
+        <a href="#download" data-i18n="nav_download">Descargar</a>
+        <a href="#dimensions" data-i18n="nav_dimensions">Dimensiones</a>
+        <a href="#features" data-i18n="nav_features">Motor</a>
+        <a href="#guide" data-i18n="nav_guide">Guía</a>
+        <a href="#publish" data-i18n="nav_publish">Publicar $0</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+        <a id="nav-dl-btn" class="btn btn-primary btn-sm" href="#download" data-i18n="nav_cta">Descargar</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#launcher-preview" data-i18n="nav_launcher">Lanzador</a>
+      <a href="#gallery" data-i18n="nav_gallery">Capturas</a>
+      <a href="#download" data-i18n="nav_download">Descargar</a>
+      <a href="#dimensions" data-i18n="nav_dimensions">Dimensiones</a>
+      <a href="#features" data-i18n="nav_features">Motor</a>
+      <a href="#guide" data-i18n="nav_guide">Guía</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#publish" data-i18n="nav_publish">Publicar $0</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="voxel-bg" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span id="release-pill" data-i18n="hero_pill">Motor Nativo C++20 &amp; OpenGL 4.1 &bull; macOS &amp; Windows</span>
+        </div>
+
+        <div class="logo-lockup">
+          <!-- Original procedural SVG emblem combining C LAUNCHER block mark & stone C++ EDITION subtitle -->
+          <svg class="logo-main-svg" viewBox="0 0 760 190" role="img" aria-label="MINECRAFT XTRA C++ EDITION">
+            <defs>
+              <linearGradient id="stoneTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2f4f8" />
+                <stop offset="65%" stop-color="#c6ccd6" />
+                <stop offset="100%" stop-color="#9aa3b2" />
+              </linearGradient>
+              <linearGradient id="subStone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bcb2ae" />
+                <stop offset="14%" stop-color="#d0c5c0" />
+                <stop offset="88%" stop-color="#d0c5c0" />
+                <stop offset="100%" stop-color="#e0d6d3" />
+              </linearGradient>
+            </defs>
+
+            <g transform="translate(20, 12)">
+              <rect x="6" y="10" width="708" height="86" rx="6" fill="#090b0f" />
+              <rect x="0" y="0" width="708" height="84" rx="6" fill="#171d28" stroke="#000" stroke-width="5" />
+              <rect x="6" y="6" width="696" height="72" rx="3" fill="#232c3d" />
+              <rect x="18" y="16" width="52" height="52" fill="#5c4028" stroke="#000" stroke-width="3" />
+              <rect x="18" y="16" width="52" height="16" fill="#44c353" />
+              <rect x="28" y="25" width="32" height="34" fill="#ffffff" />
+              <rect x="40" y="34" width="20" height="16" fill="#3a2818" />
+
+              <text x="385" y="57" text-anchor="middle"
+                    font-family="Impact, 'Arial Black', system-ui, sans-serif"
+                    font-size="48" font-weight="900" letter-spacing="4"
+                    fill="#000000" transform="translate(0, 5)">MINECRAFT XTRA</text>
+              <text x="385" y="57" text-anchor="middle"
+                    font-family="Impact, 'Arial Black', system-ui, sans-serif"
+                    font-size="48" font-weight="900" letter-spacing="4"
+                    fill="url(#stoneTop)" stroke="#000000" stroke-width="2.4" paint-order="stroke">MINECRAFT XTRA</text>
+            </g>
+
+            <g transform="translate(152, 114)">
+              <text x="228" y="45" text-anchor="middle"
+                    font-family="Impact, 'Arial Black', system-ui, sans-serif"
+                    font-size="44" font-weight="900" letter-spacing="6"
+                    fill="#000000" stroke="#000000" stroke-width="11" stroke-linejoin="miter"
+                    transform="translate(0, 7)">C++ EDITION</text>
+              <text x="228" y="45" text-anchor="middle"
+                    font-family="Impact, 'Arial Black', system-ui, sans-serif"
+                    font-size="44" font-weight="900" letter-spacing="6"
+                    fill="#3d3938" stroke="#000000" stroke-width="7" stroke-linejoin="miter" paint-order="stroke"
+                    transform="translate(0, 6)">C++ EDITION</text>
+              <text x="228" y="45" text-anchor="middle"
+                    font-family="Impact, 'Arial Black', system-ui, sans-serif"
+                    font-size="44" font-weight="900" letter-spacing="6"
+                    fill="url(#subStone)" stroke="#000000" stroke-width="5.5" stroke-linejoin="miter" paint-order="stroke">C++ EDITION</text>
+            </g>
+          </svg>
+        </div>
+
+        <p class="hero-subtitle-lead" data-i18n="hero_desc">
+          Juega sin compilar ni instalar código fuente. Descarga <strong>C Launcher</strong> en <strong>.dmg (macOS)</strong> o <strong>.exe (Windows)</strong>, extrae los recursos desde tu Minecraft Java original con un clic y entra directo a tu mundo en C++20.
+        </p>
+
+        <div class="hero-cta">
+          <a id="hero-primary-dl" class="btn btn-primary" href="#download">Descargar C Launcher</a>
+          <a class="btn btn-secondary" href="#launcher-preview" data-i18n="hero_secondary">Probar vista del Launcher</a>
+        </div>
+
+        <div id="hero-detected-os" class="hero-meta"></div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <strong>C++20 / GL 4.1</strong>
+            <span data-i18n="stat_engine">Motor voxel nativo</span>
+          </div>
+          <div class="stat-item">
+            <strong>1,311+ / 1,759+</strong>
+            <span data-i18n="stat_blocks">Bloques e ítems</span>
+          </div>
+          <div class="stat-item">
+            <strong>1,814</strong>
+            <span data-i18n="stat_recipes">Recetas reales JSON</span>
+          </div>
+          <div class="stat-item">
+            <strong>21 <span data-i18n="stat_biomes_unit">Biomas</span></strong>
+            <span data-i18n="stat_dims">Overworld, Nether y End</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="launcher-preview" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="launcher_title">Conoce C Launcher por dentro</h2>
+          <p data-i18n="launcher_sub">Haz clic en las pestañas del simulador interactivo para ver cómo funciona el lanzador nativo incluido en el .dmg y .exe.</p>
+        </div>
+
+        <div class="launcher-frame">
+          <div class="launcher-titlebar">
+            <div class="launcher-dots" aria-hidden="true">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <div class="launcher-titlebar-label">
+              <img class="pixelated" src="./assets/C_Launcher.png" alt="" width="18" height="18" />
+              <span>C Launcher v1.0</span>
+            </div>
+            <span class="launcher-arch">x64 / arm64</span>
+          </div>
+
+          <div class="launcher-body">
+            <aside class="launcher-sidebar">
+              <button class="ltab-btn active" type="button" data-ltab="play" data-i18n="ltab_play">&#9654; Jugar</button>
+              <button class="ltab-btn" type="button" data-ltab="worlds" data-i18n="ltab_worlds">Mundos (Java/Bedrock)</button>
+              <button class="ltab-btn" type="button" data-ltab="resources" data-i18n="ltab_resources">Recursos (.minecraft)</button>
+              <button class="ltab-btn" type="button" data-ltab="settings" data-i18n="ltab_settings">Ajustes</button>
+            </aside>
+
+            <div class="launcher-main">
+              <div class="launcher-banner">
+                <h3>MINECRAFT XTRA</h3>
+                <p data-i18n="l_banner_sub">Motor Voxel C++20 / OpenGL 4.1 &bull; C++ Edition</p>
+                <div class="launcher-terrain-strip" aria-hidden="true"></div>
+              </div>
+
+              <div class="launcher-content">
+                <div id="ltab-panel-play" class="launcher-panel">
+                  <h4 class="launcher-panel-title" data-i18n="l_profile_title">Perfil de Lanzamiento</h4>
+                  <div class="launcher-controls-row">
+                    <div class="lfield">
+                      <label for="mock-user" data-i18n="l_user_lbl">Jugador:</label>
+                      <input id="mock-user" type="text" value="JugadorXtra" maxlength="16" />
+                    </div>
+                    <div class="lfield">
+                      <label for="mock-world-btn" data-i18n="l_world_lbl">Tipo de Mundo Inicial:</label>
+                      <button id="mock-world-btn" class="mock-select" type="button">Normal (1.18+)</button>
+                    </div>
+                  </div>
+                  <div class="launcher-status" id="mock-status" data-i18n="l_status_ready">
+                    &#10003; Recursos listos &bull; 1,964 texturas, 1,814 recetas, 5,231 sonidos
+                  </div>
+                </div>
+
+                <div id="ltab-panel-worlds" class="launcher-panel" hidden>
+                  <h4 class="launcher-panel-title" data-i18n="l_worlds_title">Importa tus Mundos Java &amp; Bedrock</h4>
+                  <div class="launcher-controls-row">
+                    <div class="import-mock-box">
+                      <span class="import-badge import-java">JAVA EDITION (.mca)</span>
+                      <div class="dl-file" id="mock-java-world">New World &bull; Seed: 5846960076640686677</div>
+                      <button id="mock-import-java-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="l_btn_imp_java">Importa tu mundo Java</button>
+                    </div>
+                    <div class="import-mock-box">
+                      <span class="import-badge import-bedrock">BEDROCK (.mcworld / db)</span>
+                      <div class="dl-file" id="mock-bedrock-world">LevelDB &bull; SubChunks v8/v9 &bull; Inventory</div>
+                      <button id="mock-import-bedrock-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="l_btn_imp_bedrock">Importa tu mundo Bedrock</button>
+                    </div>
+                  </div>
+                  <div class="launcher-status" id="mock-import-status" data-i18n="l_imp_idle">
+                    Conserva terreno, semilla, cofres, armadura e ítems del jugador.
+                  </div>
+                </div>
+
+                <div id="ltab-panel-resources" class="launcher-panel" hidden>
+                  <h4 class="launcher-panel-title" data-i18n="l_res_title">Extractor Automático Nativo (zlib C++)</h4>
+                  <p class="lpanel-desc" data-i18n="l_res_desc">
+                    Detecta tu instalación local de Minecraft Java en macOS o Windows y extrae assets/, data/ e índices de audio sin usar Python.
+                  </p>
+                  <div class="dl-file" id="mock-mc-path">~/Library/Application Support/minecraft</div>
+                  <div class="extract-row">
+                    <button id="mock-extract-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="l_extract_btn">Simular extracción</button>
+                    <span id="mock-extract-text" class="extract-text" data-i18n="l_extract_idle">Listo para verificar JAR + índices</span>
+                  </div>
+                  <div class="extract-progress" aria-hidden="true">
+                    <div id="mock-extract-bar" class="extract-bar"></div>
+                  </div>
+                </div>
+
+                <div id="ltab-panel-settings" class="launcher-panel" hidden>
+                  <h4 class="launcher-panel-title" data-i18n="l_set_title">Gráficos y Red Java</h4>
+                  <div class="launcher-controls-row">
+                    <div class="lfield">
+                      <label for="mock-rd-btn" data-i18n="l_rd_lbl">Distancia de Renderizado:</label>
+                      <button id="mock-rd-btn" class="mock-select" type="button">10 Chunks</button>
+                    </div>
+                    <div class="lfield">
+                      <label for="mock-server-input" data-i18n="l_server_lbl">Servidor Java (Opcional):</label>
+                      <input id="mock-server-input" type="text" value="play.mi-servidor.net:25565" />
+                    </div>
+                  </div>
+                  <div class="launcher-toggles">
+                    <button id="mock-vsync-btn" class="toggle-chip active" type="button" data-i18n="l_vsync_on">VSync: Activado</button>
+                    <button id="mock-audio-btn" class="toggle-chip active" type="button" data-i18n="l_audio_on">Audio SDL3: Activado</button>
+                  </div>
+                </div>
+
+                <div class="launcher-footer">
+                  <span class="lfooter-note" data-i18n="l_footer_note">
+                    Incluye el logo procedural &ldquo;C++ EDITION&rdquo; y mundos guardados locales.
+                  </span>
+                  <div class="lfooter-actions">
+                    <button id="mock-launch-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="l_sim_btn">Simular Inicio</button>
+                    <a class="btn btn-primary btn-sm" href="#download" data-i18n="l_play_btn">OBTENER C LAUNCHER</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="gal_title">Capturas Reales del Juego y Launcher</h2>
+          <p data-i18n="gal_sub">Renderizadas directamente por MinecraftXtra (OpenGL 4.1) y C Launcher sin retoques ni montajes.</p>
+        </div>
+
+        <div class="gallery-viewer">
+          <div class="gallery-stage">
+            <img id="gallery-main-img" src="./assets/screenshots/title.png" alt="Minecraft C++ Edition Title Screen" />
+            <button id="gallery-prev" class="gallery-arrow gallery-prev" type="button" aria-label="Anterior">&#8249;</button>
+            <button id="gallery-next" class="gallery-arrow gallery-next" type="button" aria-label="Siguiente">&#8250;</button>
+            <button id="gallery-zoom" class="gallery-zoom-btn" type="button" data-i18n="gal_zoom">Ampliar</button>
+          </div>
+          <div class="gallery-caption-bar">
+            <div>
+              <strong id="gallery-caption-title">Menú Principal — Logo C++ EDITION</strong>
+              <span id="gallery-caption-desc">Logotipo procedural estilo original sobre panorama Frozen Ocean en OpenGL 4.1.</span>
+            </div>
+            <span id="gallery-counter" class="gallery-counter">1 / 5</span>
+          </div>
+          <div class="gallery-thumbs" role="list">
+            <button class="gthumb active" type="button" data-idx="0">
+              <img src="./assets/screenshots/title.png" alt="Logo C++ Edition" loading="lazy" />
+              <span data-i18n="g0_short">C++ Edition</span>
+            </button>
+            <button class="gthumb" type="button" data-idx="1">
+              <img src="./assets/screenshots/overworld.png" alt="Overworld Gameplay" loading="lazy" />
+              <span data-i18n="g1_short">Overworld</span>
+            </button>
+            <button class="gthumb" type="button" data-idx="2">
+              <img src="./assets/screenshots/end_dimension.png" alt="The End y Ender Dragon" loading="lazy" />
+              <span data-i18n="g2_short">The End</span>
+            </button>
+            <button class="gthumb" type="button" data-idx="3">
+              <img src="./assets/screenshots/launcher_play.png" alt="C Launcher Inicio" loading="lazy" />
+              <span data-i18n="g3_short">C Launcher</span>
+            </button>
+            <button class="gthumb" type="button" data-idx="4">
+              <img src="./assets/screenshots/launcher_worlds.png" alt="Importar Mundos Java y Bedrock" loading="lazy" />
+              <span data-i18n="g4_short">Java / Bedrock</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="dl_title">Descarga C Launcher</h2>
+          <p data-i18n="dl_sub">Paquetes autocontenidos listos para ejecutar sin instalar compiladores ni librerías del sistema.</p>
+        </div>
+
+        <div class="downloads-grid">
+          <article class="dl-card" data-os="mac">
+            <span class="dl-badge" data-i18n="dl_rec">Recomendado para tu equipo</span>
+            <span class="dl-os">macOS (Universal / arm64)</span>
+            <h3>C Launcher (.dmg)</h3>
+            <div class="dl-file" id="asset-mac-name">C_Launcher-macOS.dmg</div>
+            <p class="dl-desc" data-i18n="dl_mac_desc">
+              Contiene C Launcher.app y MinecraftXtra autocontenidos con las 6 librerías dinámicas incluidas (GLFW, SDL3, libpng, Vorbis, Ogg).
+            </p>
+            <a id="dl-mac-link" class="btn btn-primary" href="#publish" data-i18n="dl_mac_btn">Descargar .dmg</a>
+          </article>
+
+          <article class="dl-card" data-os="win">
+            <span class="dl-badge" data-i18n="dl_rec">Recomendado para tu equipo</span>
+            <span class="dl-os">Windows x64</span>
+            <h3 data-i18n="dl_win_setup_title">Instalador (.exe)</h3>
+            <div class="dl-file" id="asset-win-exe-name">C_Launcher-Setup-Windows-x64.exe</div>
+            <p class="dl-desc" data-i18n="dl_win_exe_desc">
+              Instalador clásico con asistente Inno Setup, accesos directos y detección automática de %APPDATA%\.minecraft.
+            </p>
+            <a id="dl-win-exe-link" class="btn btn-primary" href="#publish" data-i18n="dl_win_btn">Descargar .exe</a>
+          </article>
+
+          <article class="dl-card" data-os="win-zip">
+            <span class="dl-badge" data-i18n="dl_portable">Portable</span>
+            <span class="dl-os">Windows x64</span>
+            <h3 data-i18n="dl_win_zip_title">Paquete Portable (.zip)</h3>
+            <div class="dl-file" id="asset-win-zip-name">C_Launcher-Windows-x64.zip</div>
+            <p class="dl-desc" data-i18n="dl_win_zip_desc">
+              Sin instalación: descomprime la carpeta en cualquier ruta y ejecuta C Launcher.exe con todas sus DLL incluidas.
+            </p>
+            <a id="dl-win-zip-link" class="btn btn-secondary" href="#publish" data-i18n="dl_zip_btn">Descargar .zip</a>
+          </article>
+        </div>
+
+        <div class="dl-note" data-i18n="dl_gatekeeper_note">
+          <strong>Nota de seguridad (Binarios gratuitos sin certificado de pago):</strong> Al no pagar licencias comerciales de Apple Developer o firmas EV de Windows, en macOS puedes abrir <code>C Launcher.app</code> haciendo clic derecho &rarr; <em>Abrir</em> la primera vez (o <code>xattr -cr "/Applications/C Launcher.app"</code>), y en Windows pulsar <em>Más información &rarr; Ejecutar de todas formas</em> en SmartScreen.
+        </div>
+      </div>
+    </section>
+
+    <section id="dimensions" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="dim_title">Tres dimensiones completas</h2>
+          <p data-i18n="dim_sub">Generación de terreno moderna, biomas detallados, cuevas profundas y jefes funcionales.</p>
+        </div>
+
+        <div class="dim-grid">
+          <article class="dim-card dim-overworld">
+            <span class="dim-tag">Overworld</span>
+            <h3 data-i18n="dim_ow_title">21 biomas y cuevas 1.18+</h3>
+            <p data-i18n="dim_ow_desc">
+              Splines y domain warping, Badlands con capas de terracota, Frozen Ocean con icebergs, cuevas Lush y Dripstone, geodas de amatista, aldeas, mansiones, monumentos, ciudades antiguas y trial chambers.
+            </p>
+          </article>
+
+          <article class="dim-card dim-nether">
+            <span class="dim-tag">The Nether</span>
+            <h3 data-i18n="dim_ne_title">Fortalezas, bastiones y portales</h3>
+            <p data-i18n="dim_ne_desc">
+              Portales de obsidiana encendidos en ambas direcciones con retorno coordinado, vegetación del Nether, lava rápida y estructuras clásicas.
+            </p>
+          </article>
+
+          <article class="dim-card dim-end">
+            <span class="dim-tag">The End</span>
+            <h3 data-i18n="dim_ed_title">End Portal shader &amp; Ender Dragon</h3>
+            <p data-i18n="dim_ed_desc">
+              Shader cósmico paralaje para los portales del End, cristales en torres de obsidiana, combate con el Ender Dragon, End Cities, fuente de salida y créditos finales.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="feat_title">Arquitectura del Motor</h2>
+          <p data-i18n="feat_sub">Escrito desde cero en C++20 optimizado para compilación ligera y alto rendimiento gráfico.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feat-card">
+            <span class="feat-icon">GL</span>
+            <h3 data-i18n="f1_t">Renderizado OpenGL 4.1 Core</h3>
+            <p data-i18n="f1_d">Chunks 16&times;256&times;16 con culling, iluminación suave (AO), luz propagada entre chunks, bloques waterlogged (vallas, escaleras, puertas, losas) y color de bioma en hojas rotas.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-icon">JSON</span>
+            <h3 data-i18n="f2_t">1,814 recetas y mods en JSON</h3>
+            <p data-i18n="f2_d">Soporte para mesa de crafteo 3&times;3, horno, cortapiedras, herrería, 127 logros (Advancements) y carga de mods/datapacks personalizados desde la carpeta mods/.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-icon">NET</span>
+            <h3 data-i18n="f3_t">Audio SDL3 y Red Java TCP</h3>
+            <p data-i18n="f3_d">93 pistas de música y discos Ogg Vorbis más 5,231 sonidos contextuales, junto con cliente multiplayer Java experimental para protocolos 26.4, 1.21.4 y 1.21.1.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-icon">MC</span>
+            <h3 data-i18n="f4_t">Importador Java &amp; Bedrock</h3>
+            <p data-i18n="f4_d">Reconoce carpetas Java (.mca, level.dat, playerdata) y mundos Bedrock (.mcworld y LevelDB) conservando construcciones, seed, ítems, armadura y cofres.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-icon">ZIP</span>
+            <h3 data-i18n="f5_t">Extractor zlib Integrado</h3>
+            <p data-i18n="f5_d">C Launcher lee directamente los archivos .jar e índices de assets de tu Minecraft Java local sin depender de Python ni herramientas externas.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-icon">CLI</span>
+            <h3 data-i18n="f6_t">Comandos y Logros</h3>
+            <p data-i18n="f6_d">Consola de chat completa con /seed, /gamemode, /dim, /locate, /spawn y /advancement, además de libro de recetas interactivo y modo Creativo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="guide_title">Controles, Comandos y Compilación</h2>
+          <p data-i18n="guide_sub">Todo lo que necesitas para jugar desde el primer minuto o compilar MinecraftXtra en macOS, Linux y Windows.</p>
+        </div>
+
+        <div class="guide-shell">
+          <div class="guide-tabs" role="tablist">
+            <button class="gtab-btn active" type="button" data-gtab="controls" role="tab" aria-selected="true" data-i18n="gtab_controls">Controles</button>
+            <button class="gtab-btn" type="button" data-gtab="commands" role="tab" aria-selected="false" data-i18n="gtab_commands">Comandos (/)</button>
+            <button class="gtab-btn" type="button" data-gtab="build" role="tab" aria-selected="false" data-i18n="gtab_build">Compilar (CMake)</button>
+          </div>
+
+          <div id="gtab-panel-controls" class="guide-panel">
+            <div class="controls-grid">
+              <div class="ctrl-item"><kbd>W A S D</kbd><span data-i18n="c_move">Moverse (doble W o Ctrl para correr)</span></div>
+              <div class="ctrl-item"><kbd>Space</kbd><span data-i18n="c_jump">Saltar (doble Space para volar en Creativo)</span></div>
+              <div class="ctrl-item"><kbd>Shift</kbd><span data-i18n="c_sneak">Agacharse / bajar volando</span></div>
+              <div class="ctrl-item"><kbd>E</kbd><span data-i18n="c_inv">Inventario / Modo Creativo</span></div>
+              <div class="ctrl-item"><kbd>Q</kbd><span data-i18n="c_drop">Soltar ítem (Shift+Q suelta el stack)</span></div>
+              <div class="ctrl-item"><kbd>F</kbd><span data-i18n="c_offhand">Intercambiar mano secundaria (Offhand)</span></div>
+              <div class="ctrl-item"><kbd>L</kbd><span data-i18n="c_adv">Pantalla de Logros (Advancements)</span></div>
+              <div class="ctrl-item"><kbd>T / /</kbd><span data-i18n="c_chat">Abrir chat y comandos</span></div>
+              <div class="ctrl-item"><kbd>M / N</kbd><span data-i18n="c_music">Explorador de música / Siguiente pista</span></div>
+              <div class="ctrl-item"><kbd>F3 / F5 / F11</kbd><span data-i18n="c_debug">Debug / Cambiar cámara / Pantalla completa</span></div>
+            </div>
+          </div>
+
+          <div id="gtab-panel-commands" class="guide-panel" hidden>
+            <p class="guide-hint" data-i18n="cmd_hint">Haz clic en cualquier comando para copiarlo al portapapeles:</p>
+            <div class="cmd-grid">
+              <button class="cmd-chip" type="button" data-cmd="/gamemode creative"><code>/gamemode creative</code><span data-i18n="cmd_gm">Cambia a Survival o Creative</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/dim nether"><code>/dim overworld|nether|end</code><span data-i18n="cmd_dim">Viaja entre dimensiones</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/seed 123456"><code>/seed [texto|num]</code><span data-i18n="cmd_seed">Consulta o cambia la semilla</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/locate village"><code>/locate &lt;estructura&gt;</code><span data-i18n="cmd_loc">Ubica aldeas, fortalezas, etc.</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/tp 0 90 0"><code>/tp &lt;x&gt; &lt;y&gt; &lt;z&gt;</code><span data-i18n="cmd_tp">Teletransporte instantáneo</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/time set day"><code>/time set day|noon|night</code><span data-i18n="cmd_time">Controla la hora del mundo</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/weather clear"><code>/weather clear|rain|thunder</code><span data-i18n="cmd_weather">Cambia el clima</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/give diamond 64"><code>/give &lt;item&gt; [cantidad]</code><span data-i18n="cmd_give">Entrega ítems al jugador</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/advancement grant all"><code>/advancement grant all</code><span data-i18n="cmd_adv">Desbloquea logros</span></button>
+              <button class="cmd-chip" type="button" data-cmd="/mods"><code>/mods</code><span data-i18n="cmd_mods">Lista mods JSON cargados</span></button>
+            </div>
+          </div>
+
+          <div id="gtab-panel-build" class="guide-panel" hidden>
+            <p class="guide-hint" data-i18n="build_hint">Compilación nativa con CMake + Ninja (macOS Homebrew / Linux apt):</p>
+            <pre class="code-block" id="build-cmd-block">cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./build/"C Launcher"</pre>
+            <button id="copy-build-btn" class="btn btn-secondary btn-sm copy-btn" type="button" data-i18n="copy_cmd">Copiar comandos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="faq_title">Preguntas Frecuentes</h2>
+          <p data-i18n="faq_sub">Dudas comunes sobre recursos, seguridad del sistema y compatibilidad.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq1_q">¿Necesito tener Minecraft: Java Edition instalado?</summary>
+            <p data-i18n="faq1_a">Sí. Por motivos legales el proyecto no incluye texturas, sonidos ni recetas de Mojang. C Launcher detecta automáticamente tu carpeta local <code>.minecraft</code> y extrae los recursos necesarios en un solo clic.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">¿Por qué macOS o Windows muestran un aviso al abrirlo por primera vez?</summary>
+            <p data-i18n="faq2_a">Es un proyecto gratuito de código abierto sin certificados comerciales de Apple Developer o Microsoft EV. En macOS haz clic derecho &rarr; <em>Abrir</em> (o usa <code>xattr -cr</code>), y en Windows pulsa <em>Más información &rarr; Ejecutar de todas formas</em>.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">¿Cómo añado mis propios mods o recetas personalizadas?</summary>
+            <p data-i18n="faq3_a">Coloca tus archivos JSON de bloques, ítems y recetas dentro de la carpeta <code>mods/</code> junto al ejecutable. Puedes verificar los mods cargados dentro del juego con el comando <code>/mods</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">¿Es compatible con servidores multijugador de Minecraft Java?</summary>
+            <p data-i18n="faq4_a">Incluye un cliente TCP experimental compatible con protocolos <code>26.4</code>, <code>1.21.4</code> y <code>1.21.1</code>. Puedes indicar la IP y puerto directamente desde la pestaña de Ajustes de C Launcher.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="publish" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pub_title">Cómo publicar gratis por $0</h2>
+          <p data-i18n="pub_sub">La verdad transparente sobre dominios .com y cómo lanzar esta misma web en 2 minutos sin gastar un centavo.</p>
+        </div>
+
+        <div class="publish-grid">
+          <div class="info-box">
+            <h3 data-i18n="pub_url_title">Sobre URLs gratuitas vs CLauncher.com</h3>
+            <p class="info-desc" data-i18n="pub_url_desc">
+              Ningún registrador regala un dominio <strong>.com</strong> (cuestan ~$10&ndash;$15 USD/año por tasas de registro), pero con esta carpeta <code>docs/</code> puedes publicar tu sitio gratis de por vida, con HTTPS y descargas directas en cualquiera de estas URLs:
+            </p>
+            <ul class="url-list">
+              <li>
+                <code>https://clauncher.github.io</code>
+                <span class="pill-free" data-i18n="pill_free">Gratis $0 (Org GitHub)</span>
+              </li>
+              <li>
+                <code>https://clauncher.pages.dev</code>
+                <span class="pill-free" data-i18n="pill_free2">Gratis $0 (Cloudflare Pages)</span>
+              </li>
+              <li>
+                <code>https://clauncher.netlify.app</code>
+                <span class="pill-free" data-i18n="pill_free3">Gratis $0 (Netlify Drop)</span>
+              </li>
+              <li>
+                <code>https://clauncher.is-a.dev</code>
+                <span class="pill-free" data-i18n="pill_free4">Gratis $0 (Open Source)</span>
+              </li>
+              <li>
+                <code>https://CLauncher.com</code>
+                <span class="pill-paid" data-i18n="pill_paid">~$10&ndash;15/año (.com)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h3 data-i18n="pub_steps_title">Publicar Web + .dmg + .exe automático</h3>
+            <p class="info-desc" data-i18n="pub_steps_desc">
+              Ya configuramos <code>.github/workflows/pages.yml</code> (web gratis) y <code>release.yml</code> (compila el <code>.dmg</code> y el <code>.exe</code> en la nube gratis). Solo sube este proyecto a GitHub:
+            </p>
+            <pre class="code-block" id="git-cmd-block">git init
+git add .
+git commit -m "Release v1.0.0: C Launcher &amp; Website"
+git branch -M main
+git remote add origin https://github.com/Cristianflor9012-oss/Launcher-C.git
+git push -u origin main
+git tag v1.0.0 &amp;&amp; git push origin v1.0.0</pre>
+            <button id="copy-git-btn" class="btn btn-secondary btn-sm copy-btn" type="button" data-i18n="copy_cmd">Copiar comandos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>C Launcher &mdash; Minecraft C++ Edition</strong> &bull; <span data-i18n="footer_legal">Código fuente original C++20. Sin assets ni binarios propietarios incluidos; requiere Minecraft Java Edition local para extraer recursos.</span>
+      </div>
+      <div id="footer-repo-badge"></div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">&#8593;</button>
+
+  <script src="./app.js"></script>
+</body>
+</html>

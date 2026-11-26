@@ -1,0 +1,61 @@
+name: Build & Release C Launcher
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Homebrew dependencies
+        run: brew install cmake ninja pkg-config glfw glm nlohmann-json libpng libvorbis sdl3 python3
+      - name: Build & Package macOS .dmg
+        run: ./tools/build_macos_dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C_Launcher-macOS-dmg
+          path: build/dist/C_Launcher-macOS.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache vcpkg packages
+        uses: actions/cache@v4
+        with:
+          path: C:/vcpkg/installed
+          key: vcpkg-x64-win-${{ hashFiles('CMakeLists.txt') }}
+      - name: Install dependencies with vcpkg
+        run: |
+          vcpkg install glfw3:x64-windows glm:x64-windows nlohmann-json:x64-windows libpng:x64-windows libvorbis:x64-windows sdl3:x64-windows zlib:x64-windows
+      - name: Build Windows executables & installer
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          ./tools/build_windows.ps1 -VcpkgRoot "C:\vcpkg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C_Launcher-Windows-x64
+          path: |
+            build/dist/C_Launcher-Windows-x64.zip
+            build/dist/C_Launcher-Setup-Windows-x64.exe
+
+  release:
+    needs: [build-macos, build-windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/C_Launcher-macOS-dmg/*
+            artifacts/C_Launcher-Windows-x64/*

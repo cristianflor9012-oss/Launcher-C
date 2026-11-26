@@ -1,0 +1,22 @@
+IDI_ICON1 ICON "../assets/C_Launcher.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Pon Studios!"
+            VALUE "FileDescription", "C Launcher - MinecraftXtra"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "ProductName", "C Launcher"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04B0
+    END
+END
